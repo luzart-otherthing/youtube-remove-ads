@@ -312,7 +312,7 @@ fun SettingsScreen(vm: AppViewModel, pipSupported: Boolean) {
             YtDivider()
 
             AndroidAutoSection()
-            if (com.luzart.tubesach.update.PlayInstaller.supported) {
+            if (com.luzart.tubesach.update.PlayInstaller.supported || com.luzart.tubesach.update.PlayInstaller.isTrusted(androidx.compose.ui.platform.LocalContext.current)) {
                 ToggleRow(
                     "Cho hành khách xem hình khi xe đang chạy",
                     if (s.carVideoWhileDriving) "Đang bật: màn hình ô tô luôn hiện hình. Người lái đừng nhìn video."
@@ -402,7 +402,7 @@ private fun AndroidAutoSection() {
     when {
         trusted -> ActionRow(
             "Đã sẵn sàng cho Android Auto",
-            "Cắm điện thoại vào xe, mở danh sách ứng dụng trên màn hình xe rồi chọn “Tube Sạch Video” (xem hình khi đỗ xe) hoặc “Tube Sạch” (nghe).",
+            "Cắm điện thoại vào xe, mở danh sách ứng dụng trên màn hình xe rồi chọn “Tube Sạch Video” để xem có hình, hoặc “Tube Sạch” để nghe.",
         ) { }
         com.luzart.tubesach.update.PlayInstaller.supported -> ActionRow(
             "Cài để hiện trên Android Auto",
@@ -410,13 +410,10 @@ private fun AndroidAutoSection() {
         ) {
             error = com.luzart.tubesach.update.PlayInstaller.reinstallSelf(context).exceptionOrNull()?.let { "Không mở được trình cài đặt. Thử lại sau." }
         }
-        android.os.Build.VERSION.SDK_INT >= 35 -> ActionRow(
-            "Dùng trên Android Auto",
-            "Bật “Nguồn không xác định” trong cài đặt dành cho nhà phát triển của Android Auto. Trên xe: “Tube Sạch Video” để xem khi đỗ xe, “Tube Sạch” để nghe khi lái.",
-        ) { }
         else -> ActionRow(
-            "Dùng trên Android Auto",
-            "Bật “Nguồn không xác định” trong cài đặt dành cho nhà phát triển của Android Auto. Trên Android 14, xe chỉ cho mở “Tube Sạch” để chọn video và nghe tiếng.",
+            "Chưa hiện “Tube Sạch Video” trên xe",
+            "Android 14 trở lên không tự cài lại được. Cách thử: cài app Shizuku và KingInstaller (hoặc UnknownAuto), rồi dùng nó cài lại file APK Tube Sạch với tuỳ chọn “Google Play Store”. Xong mục này đổi thành “Đã sẵn sàng”." +
+                if (android.os.Build.VERSION.SDK_INT >= 35) " Trong lúc chờ: “Tube Sạch (đỗ xe)” xem được khi đỗ xe nếu bật “Nguồn không xác định” trong Android Auto." else "",
         ) { }
     }
 }

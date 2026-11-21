@@ -158,11 +158,19 @@ class CarAppTest {
         assertTrue(perms.containsAll(listOf("androidx.car.app.NAVIGATION_TEMPLATES", "androidx.car.app.ACCESS_SURFACE", "com.google.android.gms.permission.CAR_SPEED")))
     }
 
-    /** Android 15+: dùng màn hình chính thức khi đỗ xe, tắt chế độ bản đồ để không hiện 2 biểu tượng. */
+    /**
+     * Android 15+ (ví dụ OnePlus Ace 3V, Android 16): vẫn có "Tube Sạch Video" kiểu bản đồ, cạnh màn hình chính thức
+     * khi đỗ xe. (Robolectric chưa chạy được ảnh Android 16 trên JDK này; manifest giống hệt Android 15.)
+     */
     @Test
     @Config(sdk = [35])
-    fun templateVideoDisabledOnAndroid15() {
-        val intent = Intent("androidx.car.app.CarAppService").setPackage(app.packageName)
-        assertTrue(app.packageManager.queryIntentServices(intent, 0).isEmpty())
+    fun templateVideoAvailableOnAndroid16() {
+        val pm = app.packageManager
+        val service = Intent("androidx.car.app.CarAppService").setPackage(app.packageName)
+        assertEquals(TubeCarAppService::class.java.name, pm.queryIntentServices(service, 0).single().serviceInfo.name)
+        val parked = Intent(Intent.ACTION_MAIN).addCategory("android.intent.category.CAR_LAUNCHER").setPackage(app.packageName)
+        assertEquals(1, pm.queryIntentActivities(parked, 0).size)
+        val info = pm.getApplicationInfo(app.packageName, 0)
+        assertEquals(android.content.pm.ApplicationInfo.CATEGORY_GAME, info.category)
     }
 }

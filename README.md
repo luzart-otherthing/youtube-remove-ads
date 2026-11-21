@@ -97,11 +97,13 @@ Cắm điện thoại vào xe (hoặc kết nối Android Auto không dây). Tr�
 - **Tube Sạch Video**: xem video có hình, **chỉ khi xe đứng yên**.
 - **Tube Sạch**: chọn video và nghe tiếng, dùng được cả khi xe đang chạy.
 
-| | Tube Sạch Video (xem hình) | Tube Sạch (nghe) |
-|---|---|---|
-| Điện thoại **Android 13 trở xuống** (ví dụ Android 11) | Có, giống CarStream | Có |
-| Điện thoại Android 14 | Không (Android Auto chưa cho) | Có |
-| Điện thoại Android 15 trở lên | Có, cách chính thức của Google | Có |
+| | Tube Sạch Video (xem hình, cả khi xe chạy) | Tube Sạch (đỗ xe) – chỉ khi đỗ | Tube Sạch (nghe) |
+|---|---|---|---|
+| Điện thoại **Android 13 trở xuống** (ví dụ Android 11) | Có: bấm nút trong Cài đặt | Không | Có |
+| Điện thoại Android 14 | Thử được bằng Shizuku + KingInstaller/UnknownAuto | Không | Có |
+| Điện thoại Android 15, 16 (ví dụ OnePlus Ace 3V) | Thử được bằng Shizuku + KingInstaller/UnknownAuto | Có (cách chính thức của Google) | Có |
+
+**Android 14 trở lên – thử để có "Tube Sạch Video":** Android không còn cho app tự ghi "cài từ CH Play". Cách duy nhất không cần root được báo là chạy (chưa chắc mọi máy) là cài lại Tube Sạch bằng [KingInstaller](https://github.com/fcaronte/KingInstaller) hoặc [UnknownAuto](https://github.com/GitMag/UnknownAuto/wiki), cả hai cần app [Shizuku](https://shizuku.rikka.app/). Cài xong, mục *Cài đặt → Ô tô (Android Auto)* trong Tube Sạch đổi thành **Đã sẵn sàng** nếu thành công. Máy ColorOS (OPPO, OnePlus) còn được báo là chặn app cài ngoài CH Play trên Android Auto, nên cách này cũng giúp "Tube Sạch (đỗ xe)" hiện ra.
 
 Không có quảng cáo ở mọi cách. Lịch sử, kênh đăng ký và danh sách Xem sau dùng chung với điện thoại.
 

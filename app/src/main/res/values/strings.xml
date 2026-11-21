@@ -3,4 +3,6 @@
     <string name="app_name">Tube Sạch</string>
     <!-- Tên trên màn hình Android Auto của phần xem video (máy Android cũ) -->
     <string name="car_video_label">Tube Sạch Video</string>
+    <!-- Màn hình xem khi đỗ xe (cách chính thức, Android 15+) -->
+    <string name="car_parked_label">Tube Sạch (đỗ xe)</string>
 </resources>

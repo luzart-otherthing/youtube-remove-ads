@@ -38,10 +38,16 @@
         chạy trên màn hình xe (Android 15+). Nhờ đó màn hình xem video CarActivity hiện được trên ô tô khi xe đỗ;
         xe chạy thì Android Auto tự đóng màn hình này (vẫn nghe tiếng qua mục Media).
     -->
+    <!-- Khai báo kèm "trò chơi khi đỗ xe" (giống AndroidAutoMaker); không bắt buộc phải là xe. -->
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="false" />
+
     <application
         android:name=".App"
         android:allowBackup="true"
         android:appCategory="game"
+        android:isGame="true"
         tools:targetApi="o"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -108,7 +114,7 @@
         <activity
             android:name=".car.CarActivity"
             android:exported="true"
-            android:label="@string/car_video_label"
+            android:label="@string/car_parked_label"
             android:launchMode="singleTask"
             android:taskAffinity="${applicationId}.car"
             android:excludeFromRecents="true"
@@ -135,13 +141,13 @@
         </service>
 
         <!--
-            Xem video trên Android Auto cho điện thoại Android 14 trở xuống (ví dụ Android 11).
+            "Tube Sạch Video": xem video trên Android Auto, kể cả khi xe chạy (tuỳ chọn cho hành khách).
             Android Auto chỉ cho "ứng dụng dẫn đường" vẽ lên màn hình xe, nên dịch vụ này khai là dẫn đường
-            và vẽ video vào chỗ bản đồ (giống CarStream / Fermata Auto). Hình chỉ hiện khi xe đứng yên.
+            và vẽ video vào chỗ bản đồ (giống CarStream / Fermata Auto). Android Auto chỉ hiện nó khi Tube Sạch
+            được cài "như từ CH Play": Android ≤ 13 bằng nút trong Cài đặt, Android 14+ bằng công cụ dùng Shizuku.
         -->
         <service
             android:name=".carapp.TubeCarAppService"
-            android:enabled="@bool/car_template_video"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:label="@string/car_video_label">
