@@ -43,6 +43,8 @@
         android:allowBackup="true"
         android:appCategory="game"
         tools:targetApi="o"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -96,6 +98,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".account.LoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.TubeSach"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize" />
         <!-- Màn hình xem video trên ô tô (Android Auto, khi đỗ xe). Không có biểu tượng trên điện thoại. -->
         <activity
             android:name=".car.CarActivity"
